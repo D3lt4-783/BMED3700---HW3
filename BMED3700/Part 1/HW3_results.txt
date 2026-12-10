@@ -1,0 +1,57 @@
+HW3 RESULTS AND DISCUSSION
+==========================
+
+Models and tuning
+-----------------
+The neural network and SVM settings were compared using validation macro-F1.
+The test split was held back until settings were chosen.
+Chosen settings and validation scores:
+- Neural network: {'hidden_layer_sizes': (64, 32), 'alpha': 0.0001, 'learning_rate_init': 0.001}; validation macro-F1 0.833.
+- SVM: {'kernel': 'rbf', 'C': 10.0}; validation macro-F1 0.829.
+
+Why these performance metrics?
+------------------------------
+Accuracy is the share of all test predictions that were correct.
+Balanced accuracy averages recall across classes, so a larger class does
+not dominate that score. Macro-F1 averages F1 across classes and is useful
+when performance on every diagnosis class matters.
+
+Learning curves and overfitting
+--------------------------------
+Neural network: The final training and cross-validation scores are close (gap 0.03); this gives less evidence of a large overfitting gap. Cross-validation macro-F1 changed little (+0.02) over the displayed training sizes. The final scores are not both below the rough 0.65 guide used here, so the curve alone does not strongly suggest underfitting.
+SVM: The final training score is 0.11 higher than the cross-validation score, a noticeable gap that can indicate overfitting. Cross-validation macro-F1 increased by 0.05 as more training examples were used. The final scores are not both below the rough 0.65 guide used here, so the curve alone does not strongly suggest underfitting.
+
+Test-set comparison
+-------------------
+Neural network: accuracy=0.795, balanced accuracy=0.792, macro-F1=0.793.
+SVM: accuracy=0.799, balanced accuracy=0.803, macro-F1=0.802.
+
+Critical analysis
+-----------------
+Neural network had the higher validation macro-F1 (0.833).
+SVM had the higher test macro-F1 (0.802).
+The validation winner and test winner can differ because validation
+data helped choose settings, while the test set is a separate sample.
+A small difference is not proof that one model is always better; it is
+the result for these data and these tested settings.
+
+Class-specific results
+-----------------------
+Neural network: lowest class F1 was for Class 1 (precision=0.67, recall=0.73, F1=0.70).
+SVM: lowest class F1 was for Class 1 (precision=0.68, recall=0.72, F1=0.70).
+Precision is how often predictions for a class were correct; recall
+is how many actual examples of that class the model found.
+
+Most common test-set errors
+---------------------------
+Neural network: The most frequent error was 18 Class 0 example(s) predicted as Class 1.
+SVM: The most frequent error was 20 Class 0 example(s) predicted as Class 1.
+
+Before submitting
+-----------------
+1. Replace the class placeholders in HW3.py with verified diagnosis names.
+2. Explain what you noticed in each plot in your own words.
+3. Discuss class-specific precision/recall from the printed report.
+4. Mention limitations: one fixed split, a small set of tried settings,
+   and these results do not establish clinical usefulness.
+5. Do not tune the models further based on test results.
